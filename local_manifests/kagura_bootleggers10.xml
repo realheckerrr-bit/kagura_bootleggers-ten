@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <!-- Sony Xperia XZ (kagura) - MSM8996 / Tone platform -->
+    <project name="sony-msm8996/android_device_sony_kagura" path="device/sony/kagura" remote="github" revision="lineage-17.1" />
+    <project name="sony-msm8996/android_device_sony_tone-common" path="device/sony/tone-common" remote="github" revision="lineage-17.1" />
+    <project name="sony-msm8996/android_kernel_sony_msm8996" path="kernel/sony/msm8996" remote="github" revision="lineage-17.1" />
+    <project name="sony-msm8996/proprietary_vendor_sony" path="vendor/sony" remote="github" revision="lineage-17.1" />
+</manifest>
