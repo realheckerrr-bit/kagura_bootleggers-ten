@@ -1,0 +1,29 @@
+name: Build BootleggersOS 10 GSI for kagura
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y curl unzip xz-utils zip
+
+      - name: Build BootleggersOS 10 kagura GSI ZIP
+        run: |
+          chmod +x build_gsi.sh
+          ./build_gsi.sh "${{ runner.temp }}/out"
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v10.0-gsi-${{ github.run_number }}
+          name: BootleggersOS 10 (qiDroid GSI) for kagura #${{ github.run_number }}
+          files: ${{ runner.temp }}/out/BootleggersROM-10-UNOFFICIAL-kagura-GSI.zip
