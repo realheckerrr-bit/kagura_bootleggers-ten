@@ -8,9 +8,18 @@ OUT_DIR="${1:-/mnt/i/codex/bootlegger_10_kagura}"
 WORK="$OUT_DIR/gsi_work"
 OUT="$OUT_DIR/BootleggersROM-10-UNOFFICIAL-kagura-GSI.zip"
 GSI_URL="https://sourceforge.net/projects/treblerom/files/qiDroid/2020.10.21/qidroid-v224-201021-arm64-bgN.img.xz/download"
-BASE_ZIP="/mnt/j/agy/karura_bootleggers10/aosp_f8331_10.0_2020-02-19-TREBLE-NOSYSTEM-NIGHTLY.zip"
+BASE_URL="https://github.com/realheckerrr-bit/kagura_bootleggers-ten/releases/download/v10.0-sar/aosp_f8331_10.0_2020-02-19-TREBLE-NOSYSTEM-NIGHTLY.zip"
+BASE_ZIP="$OUT_DIR/aosp_f8331_10.0_2020-02-19-TREBLE-NOSYSTEM-NIGHTLY.zip"
+if [ -f "/mnt/j/agy/karura_bootleggers10/aosp_f8331_10.0_2020-02-19-TREBLE-NOSYSTEM-NIGHTLY.zip" ]; then
+    BASE_ZIP="/mnt/j/agy/karura_bootleggers10/aosp_f8331_10.0_2020-02-19-TREBLE-NOSYSTEM-NIGHTLY.zip"
+fi
 
 mkdir -p "$OUT_DIR" "$WORK/zip_out"
+
+if [ ! -f "$BASE_ZIP" ]; then
+    echo "[*] Downloading kagura Treble NOSYSTEM base..." >&2
+    curl -fL --progress-bar "$BASE_URL" -o "$BASE_ZIP"
+fi
 
 if [ ! -f "$OUT_DIR/qidroid-v224-201021-arm64-bgN.img.xz" ]; then
     echo "[*] Downloading qiDroid BootleggersOS 10 ARM64 AB GSI..." >&2
